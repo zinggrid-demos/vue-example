@@ -1,5 +1,5 @@
 import router from '@/router'
-import App from '@/App'
+import App from '@/App.vue'
 import { shallowMount, createLocalVue, RouterLinkStub } from '@vue/test-utils'
 
 describe('router', () => {
@@ -23,7 +23,7 @@ describe('router', () => {
 describe('App', () => {
   it('renders a nav link for every route', () => {
     const w = shallowMount(App, { stubs: { RouterLink: RouterLinkStub, RouterView: true } })
-    const targets = w.findAll(RouterLinkStub).wrappers.map(l => l.props().to)
+    const targets = w.findAllComponents(RouterLinkStub).wrappers.map(l => l.props().to)
     expect(targets).toEqual(['/', '/attribute-change', '/data-change', '/ajax', '/ssr', '/methods', '/events'])
   })
 })

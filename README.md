@@ -16,8 +16,11 @@ npm run dev
 # build for production with minification
 npm run build
 
-# build for production and view the bundle analyzer report
-npm run build --report
+# run unit tests
+npm test
+
+# preview the production build locally
+npm run preview
 ```
 
-For a detailed explanation on how things work, check out the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
+Built with [Vite](https://vitejs.dev/) and tested with [Vitest](https://vitest.dev/). Static assets live in `public/`.

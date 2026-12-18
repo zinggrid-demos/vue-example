@@ -2,13 +2,13 @@ import Vue from 'vue'
 import Router from 'vue-router'
 
 // import all routes
-import readOnly from '@/components/read_only';
-import OneWayDataBinding from '@/components/one_way_data_binding';
-import TwoWayDataBinding from '@/components/two_way_data_binding';
-import Methods from '@/components/methods';
-import Events from '@/components/events';
-import Ajax from '@/components/ajax';
-import SSR from '@/components/ssr';
+import readOnly from '@/components/read_only.vue';
+import OneWayDataBinding from '@/components/one_way_data_binding.vue';
+import TwoWayDataBinding from '@/components/two_way_data_binding.vue';
+import Methods from '@/components/methods.vue';
+import Events from '@/components/events.vue';
+import Ajax from '@/components/ajax.vue';
+import SSR from '@/components/ssr.vue';
 
 Vue.use(Router)
 

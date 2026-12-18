@@ -1,22 +1,23 @@
+import { vi } from 'vitest'
 import { mount, shallowMount } from '@vue/test-utils'
-import ReadOnly from '@/components/read_only'
-import OneWay from '@/components/one_way_data_binding'
-import TwoWay from '@/components/two_way_data_binding'
-import Methods from '@/components/methods'
-import Events from '@/components/events'
-import Ajax from '@/components/ajax'
-import SSR from '@/components/ssr'
+import ReadOnly from '@/components/read_only.vue'
+import OneWay from '@/components/one_way_data_binding.vue'
+import TwoWay from '@/components/two_way_data_binding.vue'
+import Methods from '@/components/methods.vue'
+import Events from '@/components/events.vue'
+import Ajax from '@/components/ajax.vue'
+import SSR from '@/components/ssr.vue'
 
 beforeAll(() => {
   // <zing-grid> API doesn't exist in jsdom; give every element a spy-able setData
   HTMLElement.prototype.setData = function() {}
 })
-beforeEach(() => { jest.spyOn(console, 'log').mockImplementation(() => {}) })
-afterEach(() => { jest.restoreAllMocks() })
+beforeEach(() => { vi.spyOn(console, 'log').mockImplementation(() => {}) })
+afterEach(() => { vi.restoreAllMocks() })
 
 describe('read_only', () => {
   it('passes the datastore to the grid on mount', () => {
-    const setData = jest.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
+    const setData = vi.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
     const w = shallowMount(ReadOnly)
     expect(setData).toHaveBeenCalledWith([[1, 2, 3], [4, 5, 6]])
     expect(w.vm.datastore).toEqual([[1, 2, 3], [4, 5, 6]])
@@ -89,8 +90,8 @@ describe('methods', () => {
   it('setPager / setCaption call the grid API', () => {
     const w = shallowMount(Methods)
     const grid = w.vm.$refs.methodGrid
-    grid.setPager = jest.fn()
-    grid.setCaption = jest.fn()
+    grid.setPager = vi.fn()
+    grid.setCaption = vi.fn()
     w.setData({ pagerOn: true, captionText: 'Hi' })
     w.vm.setPager()
     w.vm.setCaption()
@@ -101,7 +102,7 @@ describe('methods', () => {
   it('pushes edited textarea data to the grid', async () => {
     const w = shallowMount(Methods)
     const grid = w.vm.$refs.methodGrid
-    grid.setData = jest.fn()
+    grid.setData = vi.fn()
     w.setData({ stringData: '[{"a":1}]' })
     await w.vm.$nextTick()
     expect(grid.setData).toHaveBeenCalledWith('[{"a":1}]')
@@ -109,7 +110,7 @@ describe('methods', () => {
 
   it('clicking Set Caption button calls setCaption', () => {
     const w = mount(Methods)
-    w.vm.$refs.methodGrid.setCaption = jest.fn()
+    w.vm.$refs.methodGrid.setCaption = vi.fn()
     w.find('button').trigger('click')
     expect(w.vm.$refs.methodGrid.setCaption).toHaveBeenCalled()
   })
@@ -153,26 +154,26 @@ describe('events', () => {
 describe('ajax', () => {
   const flush = () => new Promise(r => process.nextTick(r)).then(() => new Promise(r => process.nextTick(r)))
 
-  beforeEach(() => { jest.useFakeTimers(); global.Headers = class { constructor(o) { this.o = o } } })
-  afterEach(() => { jest.useRealTimers(); delete global.fetch; delete global.Headers })
+  beforeEach(() => { vi.useFakeTimers(); global.Headers = class { constructor(o) { this.o = o } } })
+  afterEach(() => { vi.useRealTimers(); delete global.fetch; delete global.Headers })
 
   it('fetches shows and sets grid data after the delay', async () => {
-    global.fetch = jest.fn(() => Promise.resolve({ status: 200, json: () => Promise.resolve({ shows: [{ id: 1 }] }) }))
-    const setData = jest.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
+    global.fetch = vi.fn(() => Promise.resolve({ status: 200, json: () => Promise.resolve({ shows: [{ id: 1 }] }) }))
+    const setData = vi.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
     shallowMount(Ajax)
     await flush()
     expect(fetch.mock.calls[0][0]).toBe('/static/shows.json')
     expect(setData).not.toHaveBeenCalled() // deliberately delayed 2s
-    jest.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(2000)
     expect(setData).toHaveBeenCalledWith([{ id: 1 }])
   })
 
   it('does not set data when status is not 200', async () => {
-    global.fetch = jest.fn(() => Promise.resolve({ status: 500 }))
-    const setData = jest.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
+    global.fetch = vi.fn(() => Promise.resolve({ status: 500 }))
+    const setData = vi.spyOn(HTMLElement.prototype, 'setData').mockImplementation(() => {})
     shallowMount(Ajax)
     await flush()
-    jest.advanceTimersByTime(5000)
+    vi.advanceTimersByTime(5000)
     expect(setData).not.toHaveBeenCalled()
   })
 })

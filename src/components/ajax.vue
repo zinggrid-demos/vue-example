@@ -19,7 +19,7 @@ export default {
   mounted() {
     const _this = this;
     // must stringify data for component/HTML attributes
-    fetch('/static/shows.json', {
+    fetch(`${import.meta.env.BASE_URL}static/shows.json`, {
       headers: new Headers({
         'Content-Type': 'application/json',
         'Accept': 'application/json'
